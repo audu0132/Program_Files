@@ -1,0 +1,6 @@
+body{
+    background-image: url('src/assets/logo/about.jpg.webp'); 
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+}

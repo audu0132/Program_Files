@@ -1,0 +1,28 @@
+<p>table works!</p>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">SrNo.</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">address</th>
+                    <th scope="col">Email</th>
+                  </tr>
+                </thead>
+                <tbody *ngFor="let data of studentData; let i= index">
+                  <tr>
+                    <td>{{i+1}}</td>
+                    <td>{{data.name}}</td>
+                    <td>{{data.age}}</td>
+                    <td>{{data.add}}</td>
+                    <td>{{data.Email}}</td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+        </div>
+    </div>
+</div>
