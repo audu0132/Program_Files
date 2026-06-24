@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Coding By CodingNepal - www.codingnepalweb.com -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Slider in HTML CSS and JavaScript | CodingNepal</title>
+  <!-- Google Fonts Link For Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="slider-wrapper">
+      <button id="prev-slide" class="slide-button material-symbols-rounded">
+        chevron_left
+      </button>
+      <ul class="image-list">
+        <li><img class="image-item" src="lo1.png" alt="img-1" /></li>
+        <li><img class="image-item" src="lo2.png" alt="img-2" /></li>
+        <li><img class="image-item" src="lo3.png" alt="img-3" /></li>
+        <li><img class="image-item" src="lo4.png" alt="img-4" /></li>
+        <li><img class="image-item" src="lo1.png" alt="img-5" /></li>
+        <li><img class="image-item" src="lo2.png" alt="img-6" /></li>
+        <li><img class="image-item" src="lo3.png" alt="img-7" /></li>
+        <li><img class="image-item" src="lo4.png" alt="img-8" /></li>
+        <li><img class="image-item" src="lo3.png" alt="img-9" /></li>
+        <li><img class="image-item" src="lo4.png" alt="img-10" /></li>
+      </ul>
+      <button id="next-slide" class="slide-button material-symbols-rounded">
+        chevron_right
+      </button>
+    </div>
+    <div class="slider-scrollbar">
+      <div class="scrollbar-track">
+        <div class="scrollbar-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // JavaScript code for auto-slider
+    const sliderWrapper = document.querySelector('.slider-wrapper');
+    const nextSlideBtn = document.getElementById('next-slide');
+    const prevSlideBtn = document.getElementById('prev-slide');
+    let slideIndex = 0;
+    let autoSlideInterval;
+
+    // Function to show next slide
+    const showNextSlide = () => {
+      slideIndex++;
+      if (slideIndex >= sliderWrapper.querySelectorAll('.image-item').length) {
+        slideIndex = 0;
+      }
+      slideTo(slideIndex);
+    };
+
+    // Function to show previous slide
+    const showPrevSlide = () => {
+      slideIndex--;
+      if (slideIndex < 0) {
+        slideIndex = sliderWrapper.querySelectorAll('.image-item').length - 1;
+      }
+      slideTo(slideIndex);
+    };
+
+    // Function to slide to a specific index
+    const slideTo = (index) => {
+      sliderWrapper.querySelector('.image-list').style.transform = `translateX(-${index * 100}%)`;
+    };
+
+    // Auto slide function
+    const startAutoSlide = () => {
+      autoSlideInterval = setInterval(() => {
+        showNextSlide();
+      }, 3000); // Change the interval as needed (in milliseconds)
+    };
+
+    // Stop auto slide function
+    const stopAutoSlide = () => {
+      clearInterval(autoSlideInterval);
+    };
+
+    // Event listeners for next and previous buttons
+    nextSlideBtn.addEventListener('click', () => {
+      showNextSlide();
+      stopAutoSlide();
+    });
+
+    prevSlideBtn.addEventListener('click', () => {
+      showPrevSlide();
+      stopAutoSlide();
+    });
+
+    // Start auto slide on page load
+    startAutoSlide();
+  </script>
+</body>
+</html>
